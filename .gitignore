@@ -50,3 +50,5 @@ coverage.xml
 
 site/
 .cache/
+# Cached Gemini embeddings from agentic_rag.ipynb
+notebooks/bns_gemini.npy

@@ -1,0 +1,304 @@
+{
+ "note": "Teaching set: everyday questions with the BNS sections a lawyer would expect, hand-labelled from section titles. Any listed section counts as a hit. Not legal advice.",
+ "queries": [
+  {
+   "question": "Someone grabbed my gold chain and ran off while I was walking in the morning",
+   "sections": [
+    304,
+    303
+   ]
+  },
+  {
+   "question": "My phone was stolen from my bag on a crowded bus",
+   "sections": [
+    303
+   ]
+  },
+  {
+   "question": "A man threatened me with a knife and took my wallet",
+   "sections": [
+    309
+   ]
+  },
+  {
+   "question": "A gang of six armed men broke in at night and looted our house",
+   "sections": [
+    310
+   ]
+  },
+  {
+   "question": "Someone deliberately scratched and dented my parked car",
+   "sections": [
+    324
+   ]
+  },
+  {
+   "question": "My neighbour poisoned my dog on purpose",
+   "sections": [
+    325
+   ]
+  },
+  {
+   "question": "Someone set fire to my shop",
+   "sections": [
+    326
+   ]
+  },
+  {
+   "question": "A man keeps following me and messaging me even after I told him to stop",
+   "sections": [
+    78
+   ]
+  },
+  {
+   "question": "A colleague keeps making unwelcome sexual remarks to me at work",
+   "sections": [
+    75
+   ]
+  },
+  {
+   "question": "Someone secretly took photos of me in a changing room",
+   "sections": [
+    77
+   ]
+  },
+  {
+   "question": "A seller tricked me into paying for a fake phone sold as new",
+   "sections": [
+    318
+   ]
+  },
+  {
+   "question": "A man pretended to be a bank officer to get my money",
+   "sections": [
+    319
+   ]
+  },
+  {
+   "question": "My accountant spent the money I gave him to invest on his own expenses",
+   "sections": [
+    316
+   ]
+  },
+  {
+   "question": "I found a wallet on the road and kept the money for myself",
+   "sections": [
+    314
+   ]
+  },
+  {
+   "question": "Someone says they will hurt my family unless I pay them",
+   "sections": [
+    308,
+    351
+   ]
+  },
+  {
+   "question": "A stranger entered my house at night without permission",
+   "sections": [
+    329,
+    330,
+    331
+   ]
+  },
+  {
+   "question": "A speeding driver hit a pedestrian and the pedestrian died",
+   "sections": [
+    281,
+    106
+   ]
+  },
+  {
+   "question": "My husband's family keeps harassing me and treating me cruelly",
+   "sections": [
+    85,
+    86
+   ]
+  },
+  {
+   "question": "A shopkeeper insulted me in front of everyone to start a fight",
+   "sections": [
+    352
+   ]
+  },
+  {
+   "question": "Someone slapped me during an argument",
+   "sections": [
+    115,
+    130,
+    131
+   ]
+  },
+  {
+   "question": "Someone forged my signature on a property document",
+   "sections": [
+    336,
+    338
+   ]
+  },
+  {
+   "question": "A man threw acid on a woman's face",
+   "sections": [
+    124
+   ]
+  },
+  {
+   "question": "A man blocked my way and would not let me leave",
+   "sections": [
+    126
+   ]
+  },
+  {
+   "question": "My shop employee took money from the cash box",
+   "sections": [
+    306
+   ]
+  },
+  {
+   "question": "A wall collapsed on workers because the builder was careless",
+   "sections": [
+    290,
+    106
+   ]
+  }
+ ],
+ "hindi": [
+  {
+   "question": "किसी ने सुबह की सैर के दौरान मेरी सोने की चेन झपटी और भाग गया",
+   "sections": [
+    304,
+    303
+   ]
+  },
+  {
+   "question": "बस में मेरे बैग से मेरा फ़ोन चोरी हो गया",
+   "sections": [
+    303
+   ]
+  },
+  {
+   "question": "किसी ने जानबूझकर मेरी खड़ी कार पर खरोंच और डेंट कर दिए",
+   "sections": [
+    324
+   ]
+  },
+  {
+   "question": "एक आदमी मेरा पीछा करता है और मना करने के बाद भी मुझे मैसेज करता है",
+   "sections": [
+    78
+   ]
+  },
+  {
+   "question": "किसी ने खुद को बैंक अधिकारी बताकर मुझसे पैसे ले लिए",
+   "sections": [
+    319
+   ]
+  },
+  {
+   "question": "दुकानदार ने झगड़ा शुरू करने के लिए सबके सामने मेरा अपमान किया",
+   "sections": [
+    352
+   ]
+  }
+ ],
+ "multi_act": [
+  {
+   "question": "While I was walking, a man on a bike snatched my chain, and when I shouted he slapped me.",
+   "acts": [
+    [
+     304,
+     303
+    ],
+    [
+     115,
+     130,
+     131
+    ]
+   ]
+  },
+  {
+   "question": "Someone hit my parked car on purpose and then started abusing me to pick a fight.",
+   "acts": [
+    [
+     324
+    ],
+    [
+     352
+    ]
+   ]
+  },
+  {
+   "question": "A caller pretended to be from my bank and took my money, and later threatened to harm my family if I complained.",
+   "acts": [
+    [
+     319,
+     318
+    ],
+    [
+     351,
+     308
+    ]
+   ]
+  },
+  {
+   "question": "A stranger broke into my house at night and stole my laptop.",
+   "acts": [
+    [
+     329,
+     330,
+     331
+    ],
+    [
+     305,
+     303
+    ]
+   ]
+  },
+  {
+   "question": "My shop employee took cash from the till and also forged my signature on a cheque.",
+   "acts": [
+    [
+     306,
+     303
+    ],
+    [
+     336,
+     338
+    ]
+   ]
+  },
+  {
+   "question": "A man kept following me home, and one day he blocked my way so I couldn't leave.",
+   "acts": [
+    [
+     78
+    ],
+    [
+     126
+    ]
+   ]
+  },
+  {
+   "question": "My neighbour set fire to my shed and poisoned my dog.",
+   "acts": [
+    [
+     326
+    ],
+    [
+     325
+    ]
+   ]
+  },
+  {
+   "question": "A seller sold me a fake phone, and when I complained he insulted me in front of everyone to start a fight.",
+   "acts": [
+    [
+     318
+    ],
+    [
+     352
+    ]
+   ]
+  }
+ ]
+}
