@@ -3,3 +3,9 @@ datasets
 transformers
 tqdm
 jupyterlab
+numpy
+pandas
+faiss-cpu
+sentence-transformers
+accelerate
+openai

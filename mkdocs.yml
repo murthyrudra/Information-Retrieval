@@ -15,8 +15,14 @@ nav:
   - Classical Retrievers:
     - Boolean Retrieval: boolean_retrieval/index.md
     - TF-IDF Retriever: tfidf_retriever/index.md
+    - BM25 Retriever: bm25_retriever/index.md
   - Neural Retrievers:
     - DPR: neural_retriever/index.md
+    - Dense Retrieval with E5: dense_retriever/index.md
+    - Hybrid Retrieval and Reranking: hybrid_retriever/index.md
+  - Retrieval-Augmented Generation:
+    - RAG Pipeline: rag_pipeline/index.md
+    - Agentic RAG: agentic_rag/index.md
 
 # Theme
 theme:
