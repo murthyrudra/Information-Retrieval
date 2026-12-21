@@ -2,16 +2,16 @@
 site_name: Introduction to Information Retrieval
 site_url: https://murthyrudra.github.io/Information-Retrieval/
 site_author: Rudra Murthy
+site_description: Hands-on Python notebooks on classical retrieval, neural retrieval, RAG and agentic RAG over the Bharatiya Nyaya Sanhita
 
 # Repository
-repo_name: Information-Retrieval
+repo_name: murthyrudra/Information-Retrieval
 repo_url: https://github.com/murthyrudra/Information-Retrieval
-edit_uri: edit/main/docs
+edit_uri: edit/main/docs/
 
 # Navigation
 nav:
-  - Welcome:
-    - Introduction: index.md
+  - Home: index.md
   - Classical Retrievers:
     - Boolean Retrieval: boolean_retrieval/index.md
     - TF-IDF Retriever: tfidf_retriever/index.md
@@ -29,17 +29,61 @@ theme:
   name: material
   icon:
     logo: material/library
+    repo: fontawesome/brands/github
   features:
     - navigation.tabs
     - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
     - search.suggest
     - search.highlight
+    - content.code.copy
+    - content.action.edit
   palette:
-    scheme: default
-    primary: blue
-    accent: blue
-  extra_css:
-    - https://unpkg.com/@material/mwc-button/mwc-button.css
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
 
-  extra_javascript:
-    - https://unpkg.com/@material/mwc-button/mwc-button.js
+# Formatting: notes and checkpoints, highlighted code, tabs, grid cards and equations
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/murthyrudra/Information-Retrieval
+
+copyright: Teaching material by Rudra Murthy. Nothing here is legal advice.

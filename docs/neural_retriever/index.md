@@ -1,20 +1,28 @@
 ---
-layout: default
-title: "Neural Retrieval"
+title: "Neural Retrieval (DPR)"
 ---
 
-# Overview
+# Neural Retrieval (DPR)
 
-This project demonstrates how to build a Dense Passage Retrieval (DPR) System that allows users to perform queries on a collection of documents.
+This page builds a dense passage retriever over the BNS sections: a sentence-transformers encoder turns every section into a vector, and FAISS finds the sections closest to the query vector.
+
+[:material-github: View the notebook](https://github.com/murthyrudra/Information-Retrieval/blob/main/notebooks/NeuralRetriever.ipynb){ .md-button .md-button--primary }
+
+!!! info "What you will learn"
+    - How a bi-encoder turns questions and sections into vectors
+    - How a FAISS index finds the nearest sections
+    - How meaning-based search handles everyday questions that share no words with the statute
+
+!!! tip "Run it locally"
+    This notebook reads the BNS sections from `notebooks/ilab_sdg/`, so run it from inside `notebooks/` after cloning the repository (see [Run the notebooks](../index.md#run-the-notebooks)). The [Dense Retrieval with E5](../dense_retriever/index.md) page goes further, with E5's prefixes and chunking.
 
 ## Installation
-Make sure you have Python installed, then install the required dependencies:
+
 ```bash
-pip install sentence-transformers faiss
+pip install sentence-transformers faiss-cpu
 ```
 
-Now, we will develop a Neural Retriever on BNS sections. Let's import the NeuralRetriever class
-
+## Load the retriever and the sections
 
 ```python
 import sys
@@ -22,43 +30,26 @@ import os
 
 sys.path.append(os.path.abspath(".."))
 from src.NeuralRetriever import NeuralRetriever
-```
 
-#### We will load the retriever and the dataset
-
-
-```python
 retriever = NeuralRetriever("intfloat/e5-small-v2")
 ```
 
-Let us load some documents and them to the retriever class for indexing
-
+Load the BNS sections, add them to the retriever and build the index.
 
 ```python
-# Let us load the BNS sections
 def load_md_files(base_folder):
     md_files_dict = []
 
-    # Iterate through all folders in the base directory
+    # Each .md file under a chapter folder is one section
     for folder in os.listdir(base_folder):
         folder_path = os.path.join(base_folder, folder)
-
-        # Check if it's a directory
         if os.path.isdir(folder_path):
-            # Iterate through all .md files in the folder
             for filename in os.listdir(folder_path):
                 if filename.endswith(".md"):
                     file_path = os.path.join(folder_path, filename)
-
-                    # Open the file and read its contents
                     with open(file_path, "r", encoding="utf-8") as file:
                         file_contents = file.read()
-
-                    # Store the contents in the dictionary with the key being "folder/filename"
-                    temp_doc = {}
-                    temp_doc["_id"] = f"{folder}/{filename}"
-                    temp_doc["text"] = file_contents
-                    md_files_dict.append(temp_doc)
+                    md_files_dict.append({"_id": f"{folder}/{filename}", "text": file_contents})
 
     return md_files_dict
 
@@ -70,17 +61,18 @@ for each_section in bns_data:
 retriever.build_index()
 ```
 
-#### We will search using a simple query
+## Search
 
+`search` returns the text of the top sections, closest first.
 
 ```python
-# Search for a query
-print("Search for 'robbery':")
-results = retriever.search("robbery")
-print(results)
+query = "I had parked my car in the basement. Someone came and hit my car. What section in BNS will help me?"
+results = retriever.search(query, top_k=4)
 
-# Get the matching documents
-print("\nTop matching documents:")
-for doc_id, score in results:
-    print(f"Document {doc_id} (Score: {score:.4f}): {retriever.documents[doc_id]}")
+for text in results:
+    print(text[:300], "\n")
 ```
+
+!!! question "Try it yourself"
+    - Compare these results with TF-IDF on the same question. Which finds Section 324 (mischief)?
+    - E5 was trained with `query: ` and `passage: ` prefixes. What happens if you add them? The next page measures this.

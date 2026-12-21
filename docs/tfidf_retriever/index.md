@@ -1,21 +1,36 @@
 ---
-layout: default
 title: "TF-IDF Retrieval"
 ---
 
-# Overview
+# TF-IDF Retrieval
 
-This project demonstrates how to build a simple TF-IDF Retrieval System that allows users to perform queries on a collection of documents. We use NLTK for stopword removal and regular expressions for query parsing.
+This page builds a TF-IDF retriever over the BNS sections. Unlike Boolean search, it ranks sections by how well they match the query, using NLTK for stopword removal.
+
+[:material-github: View the notebook](https://github.com/murthyrudra/Information-Retrieval/blob/main/notebooks/tf_idf.ipynb){ .md-button .md-button--primary }
+
+!!! info "What you will learn"
+    - How TF-IDF weights words that are frequent in a section and rare elsewhere
+    - How queries and sections become vectors compared by cosine similarity
+    - Where word weighting still fails on everyday questions
+
+!!! abstract "How a word is weighted"
+    \[
+    w(t, d) = \left(1 + \log_{10} tf(t, d)\right) \times \log_{10} \frac{N}{df(t)}
+    \]
+
+    \(tf(t, d)\) is how often the word occurs in the section, \(df(t)\) is how many sections contain it, and \(N\) is the number of sections. Sections are ranked by the cosine similarity of their vector with the query's.
+
+!!! tip "Run it locally"
+    This notebook reads the BNS sections from `notebooks/ilab_sdg/`, so run it from inside `notebooks/` after cloning the repository (see [Run the notebooks](../index.md#run-the-notebooks)).
 
 ## Installation
-Make sure you have Python installed, then install the required dependencies:
+
 ```bash
-pip install datasets nltk
+pip install nltk
 python -c "import nltk; nltk.download('stopwords')"
 ```
 
-Now, we will develop a TF-IDF Retriever on BNS sections. Let's import the TFIDFRetriever class
-
+## Load the retriever and the sections
 
 ```python
 import sys
@@ -23,43 +38,26 @@ import os
 
 sys.path.append(os.path.abspath(".."))
 from src.TF_IDFRetriever import TFIDFRetriever
-```
 
-#### We will load the retriever and the dataset
-
-
-```python
 retriever = TFIDFRetriever()
 ```
 
-Let us load some documents and them to the retriever class for indexing
-
+Load the BNS sections and add them to the retriever for indexing.
 
 ```python
-# Let us load the BNS sections
 def load_md_files(base_folder):
     md_files_dict = []
 
-    # Iterate through all folders in the base directory
+    # Each .md file under a chapter folder is one section
     for folder in os.listdir(base_folder):
         folder_path = os.path.join(base_folder, folder)
-
-        # Check if it's a directory
         if os.path.isdir(folder_path):
-            # Iterate through all .md files in the folder
             for filename in os.listdir(folder_path):
                 if filename.endswith(".md"):
                     file_path = os.path.join(folder_path, filename)
-
-                    # Open the file and read its contents
                     with open(file_path, "r", encoding="utf-8") as file:
                         file_contents = file.read()
-
-                    # Store the contents in the dictionary with the key being "folder/filename"
-                    temp_doc = {}
-                    temp_doc["_id"] = f"{folder}/{filename}"
-                    temp_doc["text"] = file_contents
-                    md_files_dict.append(temp_doc)
+                    md_files_dict.append({"_id": f"{folder}/{filename}", "text": file_contents})
 
     return md_files_dict
 
@@ -71,17 +69,27 @@ for each_section in bns_data:
 retriever.update_index()
 ```
 
-#### We will search using a simple query
+## Search
 
+`search` returns the top results as `(doc_id, score)` pairs, together with the query vector.
 
 ```python
-# Search for a query
-print("Search for 'robbery':")
-results = retriever.search("robbery")
-print(results)
+results, query_vector = retriever.search("robbery")
 
-# Get the matching documents
-print("\nTop matching documents:")
 for doc_id, score in results:
     print(f"Document {doc_id} (Score: {score:.4f}): {retriever.documents[doc_id]}")
 ```
+
+Now try an everyday question.
+
+```python
+query = "I was going on a morning walk today. Someone came by bike and tried snatching my necklace. What should I do?"
+results, query_vector = retriever.search(query, top_k=4)
+
+for doc_id, score in results:
+    print(f"Document {doc_id} (Score: {score:.4f}): {retriever.documents[doc_id][:300]}\n")
+```
+
+!!! question "Try it yourself"
+    - Which words in the necklace question carry the most weight? Print the largest entries of `query_vector`.
+    - Ask "someone hit my parked car". Why does TF-IDF struggle when the section says "mischief"?

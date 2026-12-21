@@ -1,24 +1,34 @@
 ---
-layout: default
 title: "Hybrid Retrieval and Reranking"
 ---
 
-# Overview
-
-This page fuses BM25 and E5 with reciprocal rank fusion, reranks the results with a cross-encoder, and asks questions in Hindi with a multilingual encoder.
-
-Notebook: [`notebooks/hybrid_retriever.ipynb`](https://github.com/murthyrudra/Information-Retrieval/blob/main/notebooks/hybrid_retriever.ipynb)
-
-## Installation
-Make sure you have Python installed, then install the required dependencies:
-```bash
-pip install numpy pandas faiss-cpu sentence-transformers
-```
+# Hybrid Retrieval and Reranking
 
 In this notebook, we combine BM25 and E5 with **reciprocal rank fusion (RRF)**, reorder the results with a **cross-encoder**, and ask questions **in Hindi** with a multilingual encoder. A GPU helps but is not needed.
 
-Run this cell first. On Google Colab it clones the repository and installs what this notebook needs; on your own machine (inside `notebooks/`, as in the README) it only sets the import path.
+[:material-google: Open in Colab](https://colab.research.google.com/github/murthyrudra/Information-Retrieval/blob/main/notebooks/hybrid_retriever.ipynb){ .md-button .md-button--primary }
+[:material-github: View the notebook](https://github.com/murthyrudra/Information-Retrieval/blob/main/notebooks/hybrid_retriever.ipynb){ .md-button }
 
+| | |
+|---|---|
+| **Runs on** | GPU recommended |
+| **Install** | `pip install numpy pandas faiss-cpu sentence-transformers` |
+
+!!! info "What you will learn"
+    - How reciprocal rank fusion combines BM25 and E5
+    - How a cross-encoder reranks a short list
+    - How a multilingual encoder answers Hindi questions over English text
+
+!!! abstract "Reciprocal rank fusion"
+    \[
+    \text{RRF}(d) = \sum_{r \in \text{retrievers}} \frac{1}{k + \text{rank}_r(d)}, \qquad k = 60
+    \]
+
+    RRF uses only ranks, so BM25 scores and cosine similarities never have to be put on one scale.
+
+## Setup
+
+Run this cell first. On Google Colab it clones the repository and installs what this notebook needs; on your own machine (inside `notebooks/`, as in the README) it only sets the import path.
 
 ```python
 import os
@@ -33,7 +43,6 @@ if "google.colab" in sys.modules:  # running on Colab: get the code and the BNS 
 sys.path.append(os.path.abspath(".."))
 ```
 
-
 ```python
 from src.BM25Retriever import BM25Retriever
 from src.DenseRetriever import DenseRetriever
@@ -41,8 +50,7 @@ from src.HybridRetriever import HybridRetriever, RerankedRetriever
 from src.evaluation import evaluate
 ```
 
-#### Load the BNS sections and the test questions
-
+## Load the BNS sections and the test questions
 
 ```python
 from src.utils import load_bns_sections, load_test_queries, section_title
@@ -56,7 +64,6 @@ QUERIES = test["queries"]
 print(len(bns_data), "sections,", len(QUERIES), "test questions")
 print(QUERIES[0])
 ```
-
 
 ```python
 bm25 = BM25Retriever()
@@ -73,20 +80,19 @@ results = {
 }
 ```
 
-#### Reciprocal rank fusion
+## Reciprocal rank fusion
 RRF adds `1 / (60 + rank)` from each retriever. It uses only ranks, so BM25 scores and cosine similarities never have to be put on one scale.
-
 
 ```python
 hybrid = HybridRetriever([e5, bm25], k=60, pool=30)
 results["Hybrid (RRF)"] = evaluate(hybrid, QUERIES, doc_to_section, name="Hybrid (RRF)")
 ```
 
-**Checkpoint:** hybrid should match or beat the better of BM25 and E5. If it doesn't, ask why: RRF gives a weak retriever an equal vote.
+!!! success "Checkpoint"
+    hybrid should match or beat the better of BM25 and E5. If it doesn't, ask why: RRF gives a weak retriever an equal vote.
 
-#### Rerank with a cross-encoder
+## Rerank with a cross-encoder
 A cross-encoder reads the question and a section together, so it is slower but more precise than a bi-encoder. We rerank only the top 20 from the hybrid retriever.
-
 
 ```python
 reranked = RerankedRetriever(hybrid, documents, model_name="cross-encoder/ms-marco-MiniLM-L-6-v2", pool=20)
@@ -95,9 +101,8 @@ results["Hybrid + rerank"] = evaluate(reranked, QUERIES, doc_to_section, depth=2
 
 The reranker was trained on English web search (MS MARCO), not Indian law. Did it help? Where would you get training data for a legal reranker?
 
-#### Ask in Hindi
+## Ask in Hindi
 A multilingual encoder lets a Hindi question find an English section. These six questions are translations of questions from the test set.
-
 
 ```python
 HINDI = test["hindi"]
@@ -114,7 +119,6 @@ for name, r in [("BM25", bm25), ("English E5", e5), ("Multilingual E5", me5)]:
 ```
 
 BM25 scores 0 here: no Hindi word appears in the English sections. This is the cross-lingual problem behind Hindi-BEIR and NLLB-E5.
-
 
 ```python
 import pandas as pd

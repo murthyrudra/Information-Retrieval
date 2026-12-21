@@ -1,26 +1,30 @@
 ---
-layout: default
 title: "Retrieval-Augmented Generation"
 ---
 
-# Overview
-
-This page puts the hybrid retriever in front of a small local LLM (Qwen2.5-1.5B-Instruct) and compares answers with and without retrieval.
-
-Notebook: [`notebooks/rag_pipeline.ipynb`](https://github.com/murthyrudra/Information-Retrieval/blob/main/notebooks/rag_pipeline.ipynb)
-
-## Installation
-Make sure you have Python installed, then install the required dependencies:
-```bash
-pip install numpy faiss-cpu sentence-transformers transformers accelerate
-```
+# Retrieval-Augmented Generation
 
 In this notebook, we put a retriever in front of a small LLM and compare its answers **with and without retrieval** (closed-book). We use `Qwen/Qwen2.5-1.5B-Instruct` locally, which needs a GPU (on Colab: Runtime → Change runtime type → T4 GPU). On CPU only, use `Qwen/Qwen2.5-0.5B-Instruct`.
 
-> Teaching material only. Nothing here is legal advice.
+!!! warning "Teaching material"
+    Nothing here is legal advice.
+
+[:material-google: Open in Colab](https://colab.research.google.com/github/murthyrudra/Information-Retrieval/blob/main/notebooks/rag_pipeline.ipynb){ .md-button .md-button--primary }
+[:material-github: View the notebook](https://github.com/murthyrudra/Information-Retrieval/blob/main/notebooks/rag_pipeline.ipynb){ .md-button }
+
+| | |
+|---|---|
+| **Runs on** | GPU (T4 on Colab) |
+| **Install** | `pip install numpy faiss-cpu sentence-transformers transformers accelerate` |
+
+!!! info "What you will learn"
+    - How to put retrieved passages into a prompt with citations
+    - How closed-book answers compare with RAG answers
+    - How to sort RAG failures by cause
+
+## Setup
 
 Run this cell first. On Google Colab it clones the repository and installs what this notebook needs; on your own machine (inside `notebooks/`, as in the README) it only sets the import path.
-
 
 ```python
 import os
@@ -35,7 +39,6 @@ if "google.colab" in sys.modules:  # running on Colab: get the code and the BNS 
 sys.path.append(os.path.abspath(".."))
 ```
 
-
 ```python
 from src.BM25Retriever import BM25Retriever
 from src.DenseRetriever import DenseRetriever
@@ -44,8 +47,7 @@ from src.LLM import HFLocalLLM
 from src.RAGPipeline import RAGPipeline
 ```
 
-#### Load the BNS sections and the test questions
-
+## Load the BNS sections and the test questions
 
 ```python
 from src.utils import load_bns_sections, load_test_queries, section_title
@@ -60,8 +62,7 @@ print(len(bns_data), "sections,", len(QUERIES), "test questions")
 print(QUERIES[0])
 ```
 
-#### The retriever: hybrid BM25 + E5
-
+## The retriever: hybrid BM25 + E5
 
 ```python
 bm25 = BM25Retriever()
@@ -74,8 +75,7 @@ e5.build_index()
 retriever = HybridRetriever([e5, bm25])
 ```
 
-#### The generator
-
+## The generator
 
 ```python
 llm = HFLocalLLM("Qwen/Qwen2.5-1.5B-Instruct", max_new_tokens=160)
@@ -85,7 +85,6 @@ print(rag.SYSTEM)
 ```
 
 `RAGPipeline.answer()` retrieves the top 3 sections, puts them in the prompt as numbered passages, and asks the model to answer only from them, to cite them, and to say "I don't know" otherwise. `closed_book()` asks the same model with no passages.
-
 
 ```python
 for q in QUERIES[:4]:
@@ -97,10 +96,10 @@ for q in QUERIES[:4]:
     print()
 ```
 
-**Checkpoint:** closed-book answers often give confident but wrong section numbers, or old IPC numbers instead of BNS ones. RAG answers should name sections that appear in the passages, with [n] citations. When retrieval missed, did the model say "I don't know" or answer anyway?
+!!! success "Checkpoint"
+    closed-book answers often give confident but wrong section numbers, or old IPC numbers instead of BNS ones. RAG answers should name sections that appear in the passages, with [n] citations. When retrieval missed, did the model say "I don't know" or answer anyway?
 
-#### Where does RAG fail?
-
+## Where does RAG fail?
 
 ```python
 misses = []
