@@ -28,6 +28,12 @@ information-retrieval/
     - `boolean_retriever.ipynb`: Boolean retrieval implementation
     - `tf_idf.ipynb`: TF-IDF implementation
     - `NeuralRetriever.ipynb`: Neural network-based retrieval
+    - `bm25_retriever.ipynb`: BM25 retrieval and how to evaluate a retriever (Recall@k, MRR)
+    - `dense_retriever.ipynb`: Dense retrieval with E5, query/passage prefixes and chunking
+    - `hybrid_retriever.ipynb`: Hybrid retrieval with reciprocal rank fusion, cross-encoder reranking and Hindi questions
+    - `rag_pipeline.ipynb`: Retrieval-augmented generation with a small local LLM, compared with closed-book answers
+    - `agentic_rag.ipynb`: Agentic RAG with the free Gemini API (embeddings and LLM)
+  - `data/bns_test_queries.json`: labelled test questions on the BNS sections (English, Hindi and two-act questions)
 - `src/`: Contains Python source code, utility functions, and helper modules
 - `.github/`: Contains GitHub-specific configurations and workflows
 - `venv/`: Local Python virtual environment (not tracked in git)

@@ -22,8 +22,15 @@ The tutorial session is broken down into the following sections:
 * Tf-IDF Retrieval
     - Please go through the [instructions](tfidf_retriever/index.html).
 * BM25  Retrieval
+    - Please go through the [instructions](bm25_retriever/index.html).
 * BiEncoder Retrieval
     - Please go through the [instructions](neural_retriever/index.html).
+    - Dense retrieval with E5 prefixes and chunking: [instructions](dense_retriever/index.html).
 * Cross-Encoder Retrieval
+    - Hybrid retrieval, cross-encoder reranking and Hindi questions: [instructions](hybrid_retriever/index.html).
+* Retrieval-Augmented Generation
+    - Please go through the [instructions](rag_pipeline/index.html).
+* Agentic RAG
+    - Please go through the [instructions](agentic_rag/index.html).
 
 
