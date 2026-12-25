@@ -6,7 +6,7 @@ Do this before the class. You need a Google account, a Hugging Face account and 
 |---|---|---|---|
 | `bm25_retriever` | no | no | no |
 | `dense_retriever`, `hybrid_retriever` | no | no | faster with one |
-| `rag_pipeline` | no | no | yes |
+| `rag_pipeline` | **yes** | no | faster with one |
 | `agentic_rag` | **yes** | no | no |
 | `voice_agentic_rag` | **yes** | **yes** | yes |
 | `indic_ocr_demo` | no | **yes** | yes |

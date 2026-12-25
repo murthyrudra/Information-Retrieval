@@ -51,8 +51,8 @@ Each page below follows one notebook from the [`notebooks/`](https://github.com/
 
     Open a notebook from the **Open in Colab** button at the top of its page. In the BM25 notebook and the ones after it, the first cell clones this repository and installs what that notebook needs.
 
-    - Dense, hybrid and RAG notebooks run faster on a GPU: **Runtime → Change runtime type → T4 GPU**.
-    - The Agentic RAG notebook needs a free Gemini API key from [aistudio.google.com](https://aistudio.google.com), saved in Colab **Secrets** as `GEMINI_API_KEY`.
+    - Dense, hybrid and RAG Pipeline notebooks run faster on a GPU: **Runtime → Change runtime type → T4 GPU**.
+    - The RAG Pipeline and Agentic RAG notebooks need a free Gemini API key from [aistudio.google.com](https://aistudio.google.com), saved in Colab **Secrets** as `GEMINI_API_KEY`.
     - The Voice Agentic RAG notebook needs that key, a T4 GPU, and a Hugging Face Read token saved as `HF_TOKEN`. Accept the licence for [indic-transcribe-core](https://huggingface.co/bodhan-ai/indic-transcribe-core) and [indic-speak](https://huggingface.co/bodhan-ai/indic-speak) first.
 
 === "Your own machine"

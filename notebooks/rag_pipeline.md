@@ -1,8 +1,14 @@
 ## Retrieval-Augmented Generation
 
-In this notebook, we put a retriever in front of a small LLM and compare its answers **with and without retrieval** (closed-book). We use `Qwen/Qwen2.5-1.5B-Instruct` locally, which needs a GPU (on Colab: Runtime → Change runtime type → T4 GPU). On CPU only, use `Qwen/Qwen2.5-0.5B-Instruct`.
+In this notebook, we put a retriever in front of an LLM and compare its answers **with and without retrieval** (closed-book). The LLM is Gemini Flash-Lite, through the free Gemini API, so you need a free API key and no GPU.
 
 > Teaching material only. Nothing here is legal advice.
+
+#### Get a free Gemini API key
+1. Go to **aistudio.google.com**, sign in with a Google account, and choose **Get API key → Create API key**.
+2. On Colab, open the key icon (**Secrets**) on the left, add a secret named `GEMINI_API_KEY`, paste the key, and turn on notebook access. On your own machine, set the environment variable `GEMINI_API_KEY`.
+
+This notebook sends about 8 requests, and `agentic_rag` uses the same key. Google may use free-tier inputs to improve its products: the BNS is public, but don't paste anything private.
 
 Run this cell first. On Google Colab it clones the repository and installs what this notebook needs; on your own machine (inside `notebooks/`, as in the README) it only sets the import path.
 
@@ -15,7 +21,7 @@ if "google.colab" in sys.modules:  # running on Colab: get the code and the BNS 
     if not os.path.exists("/content/Information-Retrieval"):
         os.system("git clone -q --depth 1 https://github.com/murthyrudra/Information-Retrieval.git /content/Information-Retrieval")
     os.chdir("/content/Information-Retrieval/notebooks")
-    os.system("pip -q install faiss-cpu sentence-transformers")
+    os.system("pip -q install faiss-cpu sentence-transformers openai")
 
 sys.path.append(os.path.abspath(".."))
 ```
@@ -25,8 +31,15 @@ sys.path.append(os.path.abspath(".."))
 from src.BM25Retriever import BM25Retriever
 from src.DenseRetriever import DenseRetriever
 from src.HybridRetriever import HybridRetriever
-from src.LLM import HFLocalLLM
+from src.LLM import OpenAICompatibleLLM
 from src.RAGPipeline import RAGPipeline
+
+try:
+    from google.colab import userdata
+    API_KEY = userdata.get("GEMINI_API_KEY")
+except Exception:
+    API_KEY = os.environ.get("GEMINI_API_KEY")
+assert API_KEY, "No key found: add a secret named GEMINI_API_KEY (Colab: key icon on the left) or set the environment variable"
 ```
 
 #### Load the BNS sections and the test questions
@@ -63,13 +76,26 @@ retriever = HybridRetriever([e5, bm25])
 
 
 ```python
-llm = HFLocalLLM("Qwen/Qwen2.5-1.5B-Instruct", max_new_tokens=160)
-rag = RAGPipeline(retriever, llm, documents, top_k=3)
+llm = OpenAICompatibleLLM(api_key=API_KEY, model="gemini-3.5-flash-lite")
 
-print(rag.SYSTEM)
+RULES = ("You match a real-life situation to sections of India's Bharatiya Nyaya Sanhita (BNS). "
+         "Use only the numbered passages you are given. This is a teaching exercise, not legal advice.")
+ASK = ("Which section in the passages fits this situation best? Reply with 'Section N' and its title, "
+       "one sentence on why, and the passage number like [1]. "
+       "If none of the passages fits, say \"I don't know\".")
+
+rag = RAGPipeline(retriever, llm, documents, top_k=3, system=RULES, instruction=ASK)
+
+# The whole prompt for one question, without calling the LLM
+question = QUERIES[0]["question"]
+print(rag.build_prompt(question, [d for d, _ in retriever.search(question, top_k=3)]))
 ```
 
 `RAGPipeline.answer()` retrieves the top 3 sections, puts them in the prompt as numbered passages, and asks the model to answer only from them, to cite them, and to say "I don't know" otherwise. `closed_book()` asks the same model with no passages.
+
+The wording of the prompt matters. Our test questions describe what happened and don't really ask anything, so `ASK` says what we want back. Edit `RULES` and `ASK` and run the cells again to see what changes.
+
+`OpenAICompatibleLLM` waits 4.5 seconds between requests to stay inside the free limit, so the next cell takes at least half a minute.
 
 
 ```python
@@ -82,7 +108,7 @@ for q in QUERIES[:4]:
     print()
 ```
 
-**Checkpoint:** closed-book answers often give confident but wrong section numbers, or old IPC numbers instead of BNS ones. RAG answers should name sections that appear in the passages, with [n] citations. When retrieval missed, did the model say "I don't know" or answer anyway?
+**Checkpoint:** compare each answer with the expected sections. Closed-book, the model answers from memory: it may be right, wrong, or give old IPC numbers, and you can't tell which without looking the section up. RAG answers should name sections that appear in the passages, with [n] citations that you can open and check. When retrieval missed, did the model say "I don't know" or answer anyway?
 
 #### Where does RAG fail?
 
@@ -99,3 +125,7 @@ for m in misses:
 ```
 
 Sort the misses: (a) the right section is long and its key sentence was cut off, (b) a related section ranked higher, (c) the label itself is debatable. For (a) and (b), a better retriever helps; the next notebook tries an agent that searches more than once.
+
+#### Try it yourself
+- **A smaller model.** With a T4 GPU, replace `llm` with `HFLocalLLM("Qwen/Qwen2.5-1.5B-Instruct")` from `src.LLM` and create `rag` again. Which questions does it now get wrong, with the same passages?
+- **The original prompt.** Create `RAGPipeline(retriever, llm, documents)` without `RULES` and `ASK`. Does the model say "I don't know" more often?

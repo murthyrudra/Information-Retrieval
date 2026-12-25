@@ -31,7 +31,7 @@ information-retrieval/
     - `bm25_retriever.ipynb`: BM25 retrieval and how to evaluate a retriever (Recall@k, MRR)
     - `dense_retriever.ipynb`: Dense retrieval with E5, query/passage prefixes and chunking
     - `hybrid_retriever.ipynb`: Hybrid retrieval with reciprocal rank fusion, cross-encoder reranking and Hindi questions
-    - `rag_pipeline.ipynb`: Retrieval-augmented generation with a small local LLM, compared with closed-book answers
+    - `rag_pipeline.ipynb`: Retrieval-augmented generation with the free Gemini API, compared with closed-book answers
     - `agentic_rag.ipynb`: Agentic RAG with the free Gemini API (embeddings and LLM)
     - `voice_agentic_rag.ipynb`: Voice agentic RAG: ask out loud in Hindi or English, with Bodhan AI's open-weight Indic-Transcribe (ASR) and Indic-Speak (TTS) from Hugging Face; needs a GPU
   - `data/bns_test_queries.json`: labelled test questions on the BNS sections (English, Hindi and two-act questions)
