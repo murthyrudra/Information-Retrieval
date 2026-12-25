@@ -103,8 +103,8 @@ class AgenticRAG:
 
 
 def cited_sections(text):
-    """Section numbers mentioned as 'Section N' in an answer."""
-    return {int(n) for n in re.findall(r"Section\s+(\d+)", text or "")}
+    """Section numbers mentioned as 'Section N' (or Hindi 'धारा N') in an answer."""
+    return {int(n) for n in re.findall(r"(?:Section|धारा)\s+(\d+)", text or "")}
 
 
 def act_coverage(text, groups):

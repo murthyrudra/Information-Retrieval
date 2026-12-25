@@ -1,6 +1,6 @@
 ---
 title: Introduction to Information Retrieval
-description: Hands-on Python notebooks on classical retrieval, neural retrieval, RAG and agentic RAG over the Bharatiya Nyaya Sanhita
+description: Hands-on Python notebooks on classical retrieval, neural retrieval, RAG, agentic RAG and voice agents over the Bharatiya Nyaya Sanhita
 ---
 
 # Introduction to Information Retrieval
@@ -41,6 +41,7 @@ Each page below follows one notebook from the [`notebooks/`](https://github.com/
 
     - [RAG Pipeline](rag_pipeline/index.md): answers with and without retrieval
     - [Agentic RAG](agentic_rag/index.md): an agent with search tools, using the free Gemini API
+    - [Voice Agentic RAG](voice_agentic_rag/index.md): ask the agent out loud, with Bodhan AI's open speech models running on a GPU
 
 </div>
 
@@ -52,6 +53,7 @@ Each page below follows one notebook from the [`notebooks/`](https://github.com/
 
     - Dense, hybrid and RAG notebooks run faster on a GPU: **Runtime → Change runtime type → T4 GPU**.
     - The Agentic RAG notebook needs a free Gemini API key from [aistudio.google.com](https://aistudio.google.com), saved in Colab **Secrets** as `GEMINI_API_KEY`.
+    - The Voice Agentic RAG notebook needs that key, a T4 GPU, and a Hugging Face Read token saved as `HF_TOKEN`. Accept the licence for [indic-transcribe-core](https://huggingface.co/bodhan-ai/indic-transcribe-core) and [indic-speak](https://huggingface.co/bodhan-ai/indic-speak) first.
 
 === "Your own machine"
 

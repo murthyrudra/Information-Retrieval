@@ -2,7 +2,7 @@
 site_name: Introduction to Information Retrieval
 site_url: https://murthyrudra.github.io/Information-Retrieval/
 site_author: Rudra Murthy
-site_description: Hands-on Python notebooks on classical retrieval, neural retrieval, RAG and agentic RAG over the Bharatiya Nyaya Sanhita
+site_description: Hands-on Python notebooks on classical retrieval, neural retrieval, RAG, agentic RAG and voice agents over the Bharatiya Nyaya Sanhita
 
 # Repository
 repo_name: murthyrudra/Information-Retrieval
@@ -23,6 +23,7 @@ nav:
   - Retrieval-Augmented Generation:
     - RAG Pipeline: rag_pipeline/index.md
     - Agentic RAG: agentic_rag/index.md
+    - Voice Agentic RAG: voice_agentic_rag/index.md
 
 # Theme
 theme:

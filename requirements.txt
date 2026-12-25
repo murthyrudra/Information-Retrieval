@@ -1,6 +1,6 @@
 nltk
 datasets
-transformers
+transformers>=5
 tqdm
 jupyterlab
 numpy
@@ -9,3 +9,6 @@ faiss-cpu
 sentence-transformers
 accelerate
 openai
+snac
+soundfile
+torchaudio

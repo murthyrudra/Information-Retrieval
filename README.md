@@ -33,6 +33,7 @@ information-retrieval/
     - `hybrid_retriever.ipynb`: Hybrid retrieval with reciprocal rank fusion, cross-encoder reranking and Hindi questions
     - `rag_pipeline.ipynb`: Retrieval-augmented generation with a small local LLM, compared with closed-book answers
     - `agentic_rag.ipynb`: Agentic RAG with the free Gemini API (embeddings and LLM)
+    - `voice_agentic_rag.ipynb`: Voice agentic RAG: ask out loud in Hindi or English, with Bodhan AI's open-weight Indic-Transcribe (ASR) and Indic-Speak (TTS) from Hugging Face; needs a GPU
   - `data/bns_test_queries.json`: labelled test questions on the BNS sections (English, Hindi and two-act questions)
 - `src/`: Contains Python source code, utility functions, and helper modules
 - `.github/`: Contains GitHub-specific configurations and workflows
