@@ -13,6 +13,7 @@ information-retrieval/
 │   ├── ilab_sdg/      # Specialized notebooks for specific use cases
 │   ├── *.ipynb        # Main tutorial notebooks
 │   └── *.md           # Markdown versions of notebooks
+├── slides/            # Slides from the ACM Winter School 2026
 ├── src/               # Source code and utility functions
 ├── .github/           # GitHub configuration files
 ├── venv/              # Python virtual environment (not tracked in git)
@@ -35,6 +36,7 @@ information-retrieval/
     - `agentic_rag.ipynb`: Agentic RAG with the free Gemini API (embeddings and LLM)
     - `voice_agentic_rag.ipynb`: Voice agentic RAG: ask out loud in Hindi or English, with Bodhan AI's open-weight Indic-Transcribe (ASR) and Indic-Speak (TTS) from Hugging Face; needs a GPU
   - `data/bns_test_queries.json`: labelled test questions on the BNS sections (English, Hindi and two-act questions)
+- `slides/`: Slides from the RAG day at the ACM Winter School 2026, IIIT Allahabad (PowerPoint)
 - `src/`: Contains Python source code, utility functions, and helper modules
 - `.github/`: Contains GitHub-specific configurations and workflows
 - `venv/`: Local Python virtual environment (not tracked in git)

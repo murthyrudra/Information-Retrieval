@@ -67,6 +67,10 @@ Each page below follows one notebook from the [`notebooks/`](https://github.com/
 
     Run the notebooks from inside `notebooks/`, so that `src/` and the BNS sections in `ilab_sdg/` are found.
 
+## Slides
+
+The notebooks were taught at the ACM Winter School 2026, IIIT Allahabad. The PowerPoint decks are in the [`slides/`](https://github.com/murthyrudra/Information-Retrieval/tree/main/slides) folder.
+
 ## The corpus and the test set
 
 | | |
